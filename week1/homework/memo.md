@@ -1,0 +1,16 @@
+# Decision Memo: Retinal Image Augmentation
+
+**To:** Product Team  
+**Subject:** Conditional VAE for a controlled augmentation study
+
+I recommend a conditional variational autoencoder as the primary architecture. A compact convolutional encoder and decoder would both receive the five-level severity label. This gives the team a direct way to request additional examples from rare classes. The proposal is an augmentation experiment with a clear validation gate. Its value depends on whether the generated images improve disease detection on independent real patients.
+
+The 800 available images must first be divided by patient, keeping both eyes and repeated visits from the same person in one partition. The generator would learn only from the training partition. Class-aware sampling would increase exposure to rare severity levels during training. The model should preserve the image resolution needed to inspect small lesions.
+
+A small conditional VAE offers a manageable reconstruction and regularization objective within the 40-hour A10G budget. I would reserve at least half of that budget for downstream classifier comparisons and validation. Architecture size and image resolution would be chosen around the available memory and lesion scale. The experiment would compare a classifier trained with real images and conventional augmentation against the same classifier with synthetic augmentation added. Both conditions would use the same patient split, training schedule, and decision threshold selection procedure.
+
+The primary failure mode is loss of diagnostically important detail. Reconstruction averaging can smooth away microaneurysms or small hemorrhages, leaving a plausible retinal image with an incorrect severity label. Before synthetic images enter classifier training, an ophthalmologist should review a blinded sample from each severity level, with additional attention to rare classes. Nearest-neighbor comparisons with training images would also reveal obvious copying. A generator that repeatedly produces ambiguous or mislabeled disease features would fail this gate.
+
+I would reject a GAN for this initial study because the uneven class distribution leaves very few examples for some conditional adversarial tasks. Discriminator overfitting and restricted class coverage could turn extra synthetic images into repeated versions of a few patients. Diagnosing these failures would consume the same limited budget needed for downstream validation. Diffusion would also be excluded from the first implementation. The scenario supplies no validated retinal generative checkpoint. Training a denoiser from scratch and establishing faithful severity control would place additional demands on the small dataset and compute budget.
+
+The main quantitative endpoint beyond FID would be sensitivity for referable disease at a prespecified specificity, evaluated on real held-out patients. For this study, severity levels two through four would define the positive group; the clinical team would approve that definition before evaluation. The operating threshold would be selected on validation data and frozen for testing. Results should also be inspected by severity level, with confidence intervals reflecting patient counts. FID measures aggregate image-feature similarity and cannot establish correct lesion labels or fewer missed cases.

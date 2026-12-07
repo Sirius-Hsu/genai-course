@@ -1,0 +1,3 @@
+# Week 1 Homework
+
+This project trains a convolutional VAE on FashionMNIST, explores two latent coordinates, and compares standard GAN, unbalanced GAN, and WGAN-GP training on MNIST. Evaluation combines FID, manual digit diversity, and loss curves. The surprising result is that the unbalanced GAN achieves a lower FID than the standard GAN and concentrates heavily on digit 1. WGAN-GP achieves the lowest FID and the broadest recognizable class coverage in the displayed samples. A conditional GAN attempt produces noisy images with weak label control. The decision memo recommends a conditional VAE augmentation study for a small retinal image dataset.
