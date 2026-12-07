@@ -1,0 +1,11 @@
+pymupdf==2.2
+openai==3.65.0
+langchain-community==0.4.2
+langchain-openai==1.8.7
+langchain-text-splitters==1.2.0
+langgraph==1.2.25
+faiss-cpu==1.16.1
+gradio==6.33.0
+pandas==2.2.3
+pydantic==2.14.4
+requests==2.34.2
