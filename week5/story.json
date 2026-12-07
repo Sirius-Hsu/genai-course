@@ -1,0 +1,31 @@
+{
+  "scenes": [
+    {
+      "id": 1,
+      "title": "City of Dreams",
+      "narration": "The city lay silent. Machines hummed softly.",
+      "image_prompt": "A futuristic city skyline at twilight, softly illuminated by glowing machines. Skyscrapers with smooth surfaces reflect the dim light. Streets are empty, with floating vehicles hovering silently. A serene atmosphere envelops the city, under a sky turning from blue to purple.",
+      "Voice": "v2/en_speaker_6",
+      "Script": "[sighs] The city lay silent. Machines hummed softly.",
+      "Seed": 42
+    },
+    {
+      "id": 2,
+      "title": "Awakening Vision",
+      "narration": "The eye opened. Colors danced above.",
+      "image_prompt": "A single large robotic eye dominates the scene, slowly opening. Above, a vivid aurora paints the night sky with waves of color. The eye's metallic surface catches the aurora's hues, reflecting them in intricate patterns. A sense of wonder fills the air.",
+      "Voice": "v2/en_speaker_9",
+      "Script": "[gasps] The eye opened. Colors danced above.",
+      "Seed": 84
+    },
+    {
+      "id": 3,
+      "title": "Stories of Tomorrow",
+      "narration": "The book floated gently. New tales emerged.",
+      "image_prompt": "Inside a cozy library, a book hovers in mid-air, pages turning slowly. Warm light bathes the room, casting soft shadows. Shelves lined with books fade into the background. The scene suggests a world where stories find life.",
+      "Voice": "v2/en_speaker_3",
+      "Script": "[laughs] [music] The book floated gently. New tales emerged.",
+      "Seed": 126
+    }
+  ]
+}
