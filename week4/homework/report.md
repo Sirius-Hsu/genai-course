@@ -1,0 +1,13 @@
+# Comparative Evaluation Report
+
+This evaluation compares SDXL base (A), SDXL with Canny ControlNet (B), and four-step SDXL Turbo (C) on five robot-character prompts. The prompts request pencil, watercolor, clay, metal, and plastic-toy styles. Each configuration uses seed 42 and 512 × 512 images. A and B use 30 steps, CFG 7.5, and DPM++ 2M. B also receives the character edge map at conditioning scale 0.7. C uses CFG 0 and Euler sampling. These settings compare complete generation configurations.
+
+C achieved the highest mean CLIP cosine similarity, 0.3590, followed by A at 0.3506 and B at 0.3286. Human ratings averaged 3.2 for both A and C and 2.8 for B. The two measures therefore favor different aspects of the outputs. CLIP measures image–prompt alignment; the visual ratings also consider rendering, material appearance, and artifacts. C leads semantic alignment across this small set. A and C share the highest average human assessment.
+
+A obtained the highest CLIP scores for pencil and metal: 0.3721 and 0.3649. Its pencil robot has a clear compact form and bold outlines. Glossy shading weakens the requested cross-hatching, and A and C both received 3/5. C was selected as the pencil reference. A received 4/5 for metal and toy, supported by convincing reflections and smooth plastic-like surfaces. Its architectural and tiled backgrounds depart from the requested plain setting. These cases show that visible strengths can coexist with specific prompt omissions.
+
+C led CLIP for watercolor, clay, and toy, scoring 0.3648, 0.3512, and 0.3587. Its watercolor output received 4/5: uneven green washes and the light background support the requested medium. The clay and toy outputs received 3/5. Glossy clay surfaces and intricate toy hands limit material fidelity. B received the highest clay rating, 4/5, with rounded forms and a textured torso. Its pencil and toy outputs scored 2/5; metallic shading and the ribbed silver toy body weaken those style requests. Structural conditioning therefore needs evaluation alongside material appearance.
+
+LPIPS uses references C, C, B, A, and A for the five prompts. Each selected reference has zero self-distance. Mean distances are 0.3838 for A, 0.5836 for B, and 0.4292 for C. These values describe similarity to the chosen outputs and depend on that selection. They cannot independently establish an image-quality ranking.
+
+The findings support A for these metal and toy renderings, B for clay, and C for watercolor and average semantic alignment. All three configurations use open weights; SDXL Turbo is the permitted alternative to DALL·E 3. The results provide no empirical comparison with a closed API.
